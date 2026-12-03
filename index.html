@@ -295,6 +295,7 @@ main>p:first-child>a[href^="#"]:only-child{display:inline-flex;align-items:cente
 .buoc-rv.dinh{position:sticky;top:0;z-index:4;margin:0 -16px 8px;padding:8px 16px;background:rgba(250,246,234,.96);backdrop-filter:blur(6px);gap:6px;flex-wrap:nowrap;overflow-x:auto}
 .buoc-rv.dinh a{flex:none;font-size:13px;font-weight:700;padding:8px 12px;border-radius:99px;background:#fff;color:var(--tim);text-decoration:none;box-shadow:var(--bong);white-space:nowrap}
 .sang-nan{margin:14px 0 0!important}
+.dv-map{display:block;width:100%;height:auto}.dv-land{fill:#e7efe3;stroke:#a9bfa3;stroke-width:1}.dv-hop{background:#eef5f7!important}.dv-bt{fill:var(--tim);fill-opacity:.55;stroke:#fff;stroke-width:1.2;cursor:pointer}.dv-bt.toi{fill:var(--kim);fill-opacity:.95;stroke:var(--dem);stroke-width:2}.dv-bt.chon{fill-opacity:.95;stroke:var(--sen);stroke-width:2.5}.dv-so{fill:#fff;font-size:10px;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none}.dv-dao circle{fill:#a9bfa3}.dv-dao text{fill:var(--mo);font-size:10px;text-anchor:middle}.dv-info{background:#fff;border-radius:12px;padding:8px 12px;margin-top:6px;font-size:14.5px}.dv-toi .xong{float:right}.ds .muc b{color:var(--tim)}
 .win6{background:linear-gradient(135deg,#f2fbf5,#fff)!important}.win6-dau{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.win6-dau small{font-weight:700;color:#1f6b42}.win6-cham{display:flex;gap:3px}.win6-cham i{font-style:normal;font-size:15px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 1.5px #dfe9e1;opacity:.55}.win6-cham i.xong{opacity:1;box-shadow:inset 0 0 0 2px #1f8a4c}.win6-cham i.nay{opacity:1;box-shadow:inset 0 0 0 2px var(--kim);background:#fffbea}.win6-ten{display:block;font-size:17px;color:var(--dem)}.win6-van{font-style:italic;font-size:14.5px;color:#2f4a3a;margin:4px 0}.win6-ok{color:#1f8a4c;font-weight:700;font-size:14px;margin-top:4px}
 @media (max-width:370px){body.nav-duoi nav a{font-size:11px}body.nav-duoi nav a span i{display:none}}
 .buoc-rv.dinh a b{color:var(--sen)}.buoc-rv.dinh a.du b{color:#1f8a4c}
@@ -1249,7 +1250,7 @@ function render() {
   var cl = tinhCL().tong; if (CL_TRUOC !== null && cl > CL_TRUOC) muaXu(cl - CL_TRUOC); CL_TRUOC = cl;
   var tab = t;
   if (t === 'cl') tab = 'home';
-  if (t === 'don') tab = 'quan-ly';
+  if (t === 'don' || t === 'dinh-vi') tab = 'quan-ly';
   if (t === 'tap-noi') tab = TAP && TAP.ve.indexOf('#khach') === 0 ? 'khach' : 'review';
   if (t === 'cong-cu') tab = { usb: 'nan', 'ca-kho': 'nan', soat: 'review' }[p[1]] || 'khach';
   [].forEach.call(document.querySelectorAll('#nav a'), function (a) { a.classList.toggle('on', a.getAttribute('data-t') === tab); });
@@ -1271,6 +1272,7 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 <script src="giao-dien.js"></script>
+<script src="dinh-vi.js"></script>
 <script src="doc-file.js"></script>
 <script src="kich-ban.js"></script>
 <script src="review-sau.js"></script>
