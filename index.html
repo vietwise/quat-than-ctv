@@ -34,6 +34,7 @@ nav a.on{color:var(--vang);font-weight:700;border-bottom-color:var(--vang);backg
 h2{font-size:20px;margin:4px 0 12px;color:var(--tim)}
 h3{font-size:16px;margin:16px 0 8px}
 .the{background:var(--the);border:1px solid var(--vien);border-radius:14px;padding:14px;margin:0 0 12px}
+.the mark.tk-dam{background:linear-gradient(transparent 52%,rgba(255,216,77,.6) 52%);color:inherit;font-weight:700;padding:0 1px;border-radius:2px}
 .nhan{background:linear-gradient(135deg,var(--dem),var(--tim) 60%,var(--xanh));color:#fff;border:2px solid var(--kim)}
 .nhan div{color:var(--vang)}
 .nhan small{opacity:.85}
@@ -329,6 +330,8 @@ function load() {
 }
 function save() { var t = homNay(); S.ngay[t] = S.ngay[t] || {}; S.ngay[t].lam = 1; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Máy không cho lưu. Chị sao lưu ra file ở mục Của tôi nhé.'); } }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+// Từ khoá trong 'Việc cần làm': noi-dung.js đánh dấu **cụm từ**, ở đây tô đậm + bút dạ vàng.
+function damTuKhoa(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<mark class="tk-dam">$1</mark>'); }
 function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 function homNay() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
 function congNgay(iso, n) { var d = new Date(iso + 'T00:00:00'); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -489,7 +492,7 @@ V.mot = function (n) {
   var b = NAN[n - 1]; if (!b) return V.nan([]);
   S.daHoc = S.daHoc || {}; if (!S.daHoc[n]) { S.daHoc[n] = homNay(); save(); }
   var h = '<p><a href="#nan">‹ Lý thuyết</a></p><h2>Nan ' + n + ' · ' + esc(b.ten) + '</h2>';
-  h += '<div class="the"><b>Việc cần làm</b><ul>' + b.viec.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+  h += '<div class="the"><b>Việc cần làm</b><ul>' + b.viec.map(function (x) { return '<li>' + damTuKhoa(x) + '</li>'; }).join('') + '</ul></div>';
   h += '<div class="guong' + (b.guong.do ? ' do' : '') + '"><b>Gương Thần giữ nan này: ' + esc(b.guong.lop) + '</b><br>' + esc(b.guong.y) + '</div>';
   h += '<div class="the"><b>Lỗi hay gặp</b><ul>' + b.loi.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
   h += '<div class="the"><b>Câu mẫu</b> <span class="mo">(đọc để hiểu ý, đừng học thuộc)</span><ul>' + b.mau.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
