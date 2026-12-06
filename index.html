@@ -300,6 +300,27 @@ main>p:first-child>a[href^="#"]:only-child{display:inline-flex;align-items:cente
 .win6{background:linear-gradient(135deg,#f2fbf5,#fff)!important}.win6-dau{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.win6-dau small{font-weight:700;color:#1f6b42}.win6-cham{display:flex;gap:3px}.win6-cham i{font-style:normal;font-size:15px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 1.5px #dfe9e1;opacity:.55}.win6-cham i.xong{opacity:1;box-shadow:inset 0 0 0 2px #1f8a4c}.win6-cham i.nay{opacity:1;box-shadow:inset 0 0 0 2px var(--kim);background:#fffbea}.win6-ten{display:block;font-size:17px;color:var(--dem)}.win6-van{font-style:italic;font-size:14.5px;color:#2f4a3a;margin:4px 0}.win6-ok{color:#1f8a4c;font-weight:700;font-size:14px;margin-top:4px}
 @media (max-width:370px){body.nav-duoi nav a{font-size:11px}body.nav-duoi nav a span i{display:none}}
 .buoc-rv.dinh a b{color:var(--sen)}.buoc-rv.dinh a.du b{color:#1f8a4c}
+/* Lớp gọn v58 */
+.gon-chao{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 10px;font-size:15px;color:var(--dem,#0f1c5c)}
+.gon-cl{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:#0f1c5c;background:#fff3cf;border:1px solid #f2c230;border-radius:20px;padding:4px 10px;text-decoration:none;white-space:nowrap}
+.gon-cl svg{width:16px;height:16px}
+.gon-tiep{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#0f1c5c,#1b2f86);color:#fff;border-radius:18px;padding:18px 18px;margin:0 0 12px;text-decoration:none;border-bottom:4px solid #f2c230;box-shadow:0 8px 20px rgba(15,28,92,.22)}
+.gon-tiep-y{flex:1;display:flex;flex-direction:column;gap:2px}
+.gon-tiep-y small{color:#dfe3ff;font-size:13px}
+.gon-tiep-y b{font-size:26px;color:#ffd84d;line-height:1.2}
+.gon-cham{display:flex;gap:6px;margin-top:6px}.gon-cham i{width:22px;height:6px;border-radius:3px;background:rgba(255,255,255,.25)}.gon-cham i.gc-x{background:#f2c230}.gon-cham i.gc-n{background:#fff}
+.gon-di{background:#f2c230;color:#0f1c5c;font-weight:800;border-radius:24px;padding:10px 16px;font-size:16px}
+.gon-2nut{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}
+.gon-2nut .o{flex-direction:row;justify-content:center;gap:10px;padding:14px 10px;min-height:0}
+.gon-2nut .o .o-ten{font-size:16px}
+.gon-nhan details.soi{margin-top:10px}
+.gon-win .win6{margin:8px 0 0;box-shadow:none}
+.gon-win .win6-dau,.gon-win .win6-ten{display:none}
+details.gon-cc,details.gon-bc{margin-top:14px}
+details.gon-cc summary,details.gon-bc summary{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;cursor:pointer}details.gon-cc summary .mo,details.gon-bc summary .mo{font-size:13px;text-align:right}
+details.gon-cc .luoi{margin-top:10px}
+.gon-nt{text-align:center;margin:14px 0 4px;font-size:14px}.gon-nt a{color:var(--mo,#5b6380);text-decoration:none}
+details.gon-thang summary{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;list-style:none}details.gon-thang summary::-webkit-details-marker{display:none}details.gon-thang[open] summary .mui{transform:rotate(180deg)}
 </style>
 </head>
 <body>
@@ -1280,5 +1301,7 @@ if ('serviceWorker' in navigator) {
 <script src="kich-ban.js"></script>
 <script src="review-sau.js"></script>
 <script src="kich-hoat.js"></script>
+<script src="gon.js"></script>
+<script src="mau.js"></script>
 </body>
 </html>
