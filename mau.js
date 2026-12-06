@@ -107,3 +107,6 @@ if (typeof theTienDo === 'function') {
 // Hôm nay: nút Review không dùng tím (tím chỉ cho nan đỏ)
 var _homeMau = V.home;
 V.home = function () { var h = _homeMau.apply(this, arguments); return typeof h === 'string' ? h.replace(/--m:#8e3fd1/g, '--m:#1b2f86') : h; };
+
+// Vẽ lại sau khi lớp này nạp xong (gon.js đã vẽ trước khi lớp này có mặt)
+render();
